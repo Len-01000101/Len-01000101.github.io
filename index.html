@@ -7,12 +7,19 @@
             * 
             {
                 margin: 0; box-sizing: border-box;
+                user-select: none;
+                -webkit-user-drag: none;
             }
 
             body
             {
                 background: #0a0a0a; min-height: 100vh; color: #fff; font-family: monospace;
                 font-size: 1.3em;
+            }
+
+            img
+            {
+                pointer-events: none;
             }
 
             .pixel-bg 
@@ -58,6 +65,11 @@
             ];
             const randomIndex = Math.floor(Math.random() * 2);
             document.getElementById('random-text').textContent = texts[randomIndex];
+            document.addEventListener('contextmenu', e => e.preventDefault());
+            document.addEventListener('keydown', e => {
+                if (e.ctrlKey && ['u','s','a','c'].includes(e.key.toLowerCase()))
+                    e.preventDefault();
+            });
         </script>
         
         <h2>
@@ -68,49 +80,4 @@
             &emsp;There's a lot to unpack into so let's get started<br><br>
             &emsp;Names: Everett/ Ellie
             <img src="Resources/fav.png" style="width:350px;height:auto;float:right;margin:4px 0 4px 12px;"></img><br>
-            &emsp;Pronouns: (Any/ All)<br>
-            &emsp;DoB: 04/27/2011 (15 y.o.)(Sign: Taurus)<br>
-            &emsp;Identity:
-            <ul>
-                &emsp;<li>MLM (Gay)</li>
-                &emsp;<li>Genderfluid</li>
-                &emsp;<li>Femboy</li>            
-            </ul>
-            &emsp;Favourite Color(s): Black and Purple<br>
-            &emsp;Favourite food: Sushi :p<br>
-        </p>
-    </body>
-
-    <div class="pixel-bg">
-        <div class="glow"></div>
-        <div id="grid" style="display:grid;grid-template-columns:repeat(auto-fill, 12px);grid-template-rows:repeat(auto-fill, 12px);gap:1px;"></div>
-    </div>
-    <script>
-        const grid = document.getElementById('grid');
-        const colums = getComputedStyle(grid).gridTemplateColumns.split(' ').length;   
-        const lines = Math.ceil((innerHeight + 1) / 13);
-        const cells = [];
-        
-        for (let i = 0; i < colums * lines; i++)
-        {
-            const l = document.createElement('div');
-            l.className = 'cell';
-            grid.appendChild(l);
-            cells.push(l);
-        }
-
-        addEventListener('mousemove', e =>
-        {
-            document.documentElement.style.setProperty('--mx', e.clientX + 'px');
-            document.documentElement.style.setProperty('--my', e.clientY + 'px');
-            
-            const l = 100;
-            for(let i = 0; i < cells.length; i++)
-            {
-                const c = i % colums, r = Math.floor(i / colums);
-                const distance = Math.sqrt(Math.pow(c * 13 + 6 - e.clientX, 2) + Math.pow(r * 13 + 6 - e.clientY, 2))
-                cells[i].style.background = distance < l ? `rgba(168, 85, 247, ${1 - distance / l})` : '';
-            }
-        });
-    </script>
-</html>
+            &emsp;Pronouns: (Any/ All)<br>   
