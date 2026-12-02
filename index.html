@@ -269,86 +269,87 @@
         <div id="grid" style="display:grid;grid-template-columns:repeat(auto-fill, 12px);grid-template-rows:repeat(auto-fill, 12px);gap:1px;"></div>
     </div>
     <script> //thank you sincerely w3schools.com
-        const grid = document.getElementById('grid');
-        const columns = Math.floor((innerWidth + 1) / 13);
-        const lines = Math.floor((innerHeight + 1) / 13);
-        const cells = [];
+    	const grid = document.getElementById('grid');
+	    const columns = Math.floor((innerWidth + 1) / 13);
+	    const lines = Math.floor((innerHeight + 1) / 13);
+	    const cells = [];
 
-        for (let i = 0; i < columns * lines; i++) 
-        {
-            const l = document.createElement('div');
-            l.className = 'cell';
-            grid.appendChild(l);
-            cells.push(l);
-        }   
+	    for (let i = 0; i < columns * lines; i++) 
+	    {
+		    const l = document.createElement('div');
+	    	l.className = 'cell';
+		    grid.appendChild(l);
+    		cells.push(l);
+	    }
 
-        const mouse = { x: -9999, y: -9999 };
-        const ripples = [];
-        const maxR = 150, speed = 2, band = 30;
-        const l = 100;
+    	const mouse = { x: -9999, y: -9999 };
+	    const ripples = [];
+	    const maxR = 150, speed = 2, band = 30;
+	    const l = 100;
 
-        addEventListener('mousemove', e => 
-        {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
-            document.documentElement.style.setProperty('--mx', e.clientX + 'px');
-            document.documentElement.style.setProperty('--my', e.clientY + 'px');
-        });
+	    addEventListener('mousemove', e => 
+	    {
+		    mouse.x = e.clientX;
+		    mouse.y = e.clientY;
+		    document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+		    document.documentElement.style.setProperty('--my', e.clientY + 'px');
+	    });
 
-        addEventListener('touchstart', e => 
-        {
-            const t = e.touches[0];
-            ripples.push({ x: t.clientX, y: t.clientY, t: 0 });
-        },
-        {
-            passive: true
-        });
+	    addEventListener('touchstart', e => 
+	    {
+		    mouse.x = mouse.y = -9999;
+		    const t = e.touches[0];
+		    ripples.push({ x: t.clientX, y: t.clientY, t: 0 });
+	    },
+	    {
+		    passive: true
+	    });
 
-        addEventListener('touchmove', e => 
-        {
-            const t = e.touches[0];
-            ripples.push({ x: t.clientX, y: t.clientY, t: 0 });
-        }, 
-        {
-            passive: true
-        });
+	    addEventListener('touchmove', e => 
+	    {
+		    mouse.x = mouse.y = -9999;
+		    const t = e.touches[0];
+		    ripples.push({ x: t.clientX, y: t.clientY, t: 0 });
+	    }, 
+	    {
+		    passive: true
+	    });
 
-        function render() 
-        {
-            requestAnimationFrame(render);
+	    function render() 
+	    {
+		    requestAnimationFrame(render);
 
-            for (let r = ripples.length - 1; r >= 0; r--)
-            {
-                ripples[r].t += speed;
-                if (ripples[r].t > maxR) 
-                {
-                    ripples.splice(r, 1);
-                    continue;
-                }
-            }
+		    for (let r = ripples.length - 1; r >= 0; r--)
+		    {
+			    ripples[r].t += speed;
+			    if (ripples[r].t > maxR) 
+			    {
+				    ripples.splice(r, 1);
+				    continue;
+			    }
+		    }
 
-            for (let i = 0; i < cells.length; i++) 
-            {
-                const c = i % columns, row = Math.floor(i / columns);
-                const d = Math.hypot(c * 13 + 6 - mouse.x, row * 13 + 6 - mouse.y);
-                let a = d < l ? 1 - d / l : 0;
+		    for (let i = 0; i < cells.length; i++) 
+		    {
+			    const c = i % columns, row = Math.floor(i / columns);
+			    const d = Math.hypot(c * 13 + 6 - mouse.x, row * 13 + 6 - mouse.y);
+			    let a = d < l ? 1 - d / l : 0;
 
-                for (const rp of ripples)
-                {
-                    const d = Math.hypot(c * 13 + 6 - rp.x, row * 13 + 6 - rp.y);
-                    const diff = Math.abs(d - rp.t);
-                    
-                    if (diff < band) 
-                    {
-                        const ra = (1 - rp.t / maxR) * (1 - diff / band);
-                        if (ra > a) a = ra;
-                    }
-                }
+			    for (const rp of ripples)
+			    {
+				    const d = Math.hypot(c * 13 + 6 - rp.x, row * 13 + 6 - rp.y);
+				    const diff = Math.abs(d - rp.t);
+				    if (diff < band) 
+				    {
+					    const ra = (1 - rp.t / maxR) * (1 - diff / band);
+					    if (ra > a) a = ra;
+				    }
+			    }
 
-                cells[i].style.background = a > 0 ? `rgba(168,85,247,${a})` : '';
-            }
-        }
-        render();   
+			    cells[i].style.background = a > 0 ? `rgba(168,85,247,${a})` : '';
+		    }
+	    }
+	    render();     
     </script>
 </html>
 </html>
