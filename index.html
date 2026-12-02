@@ -72,7 +72,7 @@
         </h3>
         <p>
             &emsp;Names: Everett/ Ellie
-            <img src="Resources/fav.png" style="width:350px;height:auto;float:right;margin:4px 0 4px 12px;" draggable="false"></iframe><br>
+            <img src="Resources/fav.png" style="width:350px;height:auto;float:right;margin:4px 0 4px 12px;" draggable="false"></img><br>
             &emsp;Pronouns: (Any/ All)<br>
             &emsp;DoB: 04/27/2011 (15 y.o.)(Sign: Taurus)<br>
             &emsp;Identity:
@@ -135,11 +135,11 @@
     </div>
     <script>
         const grid = document.getElementById('grid');
-        const colums = getComputedStyle(grid).gridTemplateColumns.split(' ').length;   
+        const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
         const lines = Math.ceil((innerHeight + 1) / 13);
         const cells = [];
-        
-        for (let i = 0; i < colums * lines; i++)
+
+        for (let i = 0; i < columns * lines; i++) 
         {
             const l = document.createElement('div');
             l.className = 'cell';
@@ -147,18 +147,74 @@
             cells.push(l);
         }
 
-        addEventListener('mousemove', e =>
+        addEventListener('mousemove', e => 
         {
             document.documentElement.style.setProperty('--mx', e.clientX + 'px');
             document.documentElement.style.setProperty('--my', e.clientY + 'px');
-            
+
             const l = 100;
-            for(let i = 0; i < cells.length; i++)
+            for (let i = 0; i < cells.length; i++) 
             {
-                const c = i % colums, r = Math.floor(i / colums);
-                const distance = Math.sqrt(Math.pow(c * 13 + 6 - e.clientX, 2) + Math.pow(r * 13 + 6 - e.clientY, 2))
-                cells[i].style.background = distance < l ? `rgba(168, 85, 247, ${1 - distance / l})` : '';
+                const c = i % columns, r = Math.floor(i / columns);
+                const d = Math.hypot(c * 13 + 6 - e.clientX, r * 13 + 6 - e.clientY);
+                cells[i].style.background = d < l ? `rgba(168,85,247,${1 - d / l})` : '';
             }
         });
+
+
+        const ripples = [];
+        const maxR = 150, speed = 2, band = 30;
+
+        addEventListener('touchstart', e => 
+        {
+            const t = e.touches[0];
+            ripples.push({ x: t.clientX, y: t.clientY, t: 0 });
+        },
+        {
+            passive: true
+        });
+
+        addEventListener('touchmove', e => 
+        {
+            const t = e.touches[0];
+            ripples.push({ x: t.clientX, y: t.clientY, t: 0 });
+        }, 
+        {
+            passive: true
+        });
+
+        function animateRipples() 
+        {
+            requestAnimationFrame(animateRipples);
+
+            if (!ripples.length) 
+            {
+                for (const c of cells) c.style.background = '';
+                return;
+            }
+
+            for (let r = ripples.length - 1; r >= 0; r--)
+            {
+                const rp = ripples[r];
+                rp.t += speed;
+                if (rp.t > maxR) 
+                {
+                    ripples.splice(r, 1); continue;
+                }
+
+                const alpha = 1 - rp.t / maxR;
+                for (let i = 0; i < cells.length; i++) {
+                const c = i % columns, row = Math.floor(i / columns);
+                const d = Math.hypot(c * 13 + 6 - rp.x, row * 13 + 6 - rp.y);
+                const diff = Math.abs(d - rp.t);
+                if (diff < band) 
+                {
+                    const a = alpha * (1 - diff / band);
+                    cells[i].style.background = `rgba(168,85,247,${a})`;
+                }
+            }
+        }
+
+        animateRipples();   
     </script>
 </html>
