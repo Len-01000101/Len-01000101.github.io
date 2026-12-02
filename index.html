@@ -270,8 +270,8 @@
     </div>
     <script> //thank you sincerely w3schools.com
         const grid = document.getElementById('grid');
-        const columns = Math.ceil(innerWidth / 13);
-        const lines = Math.ceil(innerHeight / 13);
+        const columns = Math.floor((innerWidth + 1) / 13);
+        const lines = Math.floor((innerHeight + 1) / 13);
         const cells = [];
 
         for (let i = 0; i < columns * lines; i++) 
@@ -280,7 +280,7 @@
             l.className = 'cell';
             grid.appendChild(l);
             cells.push(l);
-        }
+        }   
 
         const mouse = { x: -9999, y: -9999 };
         const ripples = [];
