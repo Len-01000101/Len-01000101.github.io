@@ -127,229 +127,94 @@
         &emsp;&emsp;Blogger:&emsp;&emsp;&nbsp;<a href="https://www.blogger.com/profile/16178476366894314077">Len.01000101</a><br>
         &emsp;&emsp;Steam:&nbsp;&nbsp;&nbsp;&emsp;&emsp;<a href="https://steamcommunity.com/profiles/76561199483102751/">Len.01000101</a><br>
         &emsp;&emsp;Discord:&emsp;&emsp;&nbsp;<a href="https://discord.com/users/1087389991182815252">@degemer</a><br>
-    </body>
 
-    <div class="pixel-bg">
-        <div class="glow"></div>
-        <div id="grid" style="display:grid;grid-template-columns:repeat(auto-fill, 12px);grid-template-rows:repeat(auto-fill, 12px);gap:1px;"></div>
-    </div>
-    <html>
-    <head>
-        <title>
-            Elvrett :3
-        </title>
-        <style>
-            * 
+        <div class="pixel-bg">
+            <div class="glow"></div>
+            <div id="grid" style="display:grid;grid-template-columns:repeat(auto-fill, 12px);grid-template-rows:repeat(auto-fill, 12px);gap:1px;"></div>
+        </div>
+
+        <script> //thank you sincerely w3schools.com
+            const grid = document.getElementById('grid');
+            const columns = Math.floor((innerWidth + 1) / 13);
+            const lines = Math.floor((innerHeight + 1) / 13);
+            const cells = [];
+
+            for (let i = 0; i < columns * lines; i++) 
             {
-                margin: 0; box-sizing: border-box;
+                const l = document.createElement('div');
+                l.className = 'cell';
+                grid.appendChild(l);
+                cells.push(l);
             }
 
-            body
-            {
-                background: #0a0a0a; min-height: 100vh; color: #fff; font-family: monospace;
-                font-size: 1.3em;
-            }
+            const mouse = { x: -9999, y: -9999 };
+            const ripples = [];
+            const maxR = 150, speed = 2, band = 30;
+            const l = 100;
 
-            .pixel-bg 
+            addEventListener('mousemove', e => 
             {
-                position: fixed;
-                inset: 0;
-                pointer-events: none;
-                z-index: -1;
-            }
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+                document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+                document.documentElement.style.setProperty('--my', e.clientY + 'px');
+            });
 
-            .cell
+            addEventListener('touchstart', e => 
             {
-                height: 12px;
-                width: 12px;
-                background: rgba(168, 85, 247, 0);
-            }
+                mouse.x = mouse.y = -9999;
+                const t = e.touches[0];
+                ripples.push({ x: t.clientX, y: t.clientY, t: 0 });
+            },
+            {
+                passive: true
+            });
 
-            .glow
+            addEventListener('touchmove', e => 
             {
-                position: fixed;
-                inset: 0;
-                pointer-events: none;
-                background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgba(168, 85, 247, 0.4), transparent 70%);
-                mix-blend-mode: screen;
-            }
+                mouse.x = mouse.y = -9999;
+                const t = e.touches[0];
+                ripples.push({ x: t.clientX, y: t.clientY, t: 0 });
+            }, 
+            {
+                passive: true
+            });
 
-            #grid
+            function render() 
             {
-                display: grid;
-                grid-template-columns: repeat(auto-fill, 12px);
-                grid-template-rows: repeat(auto-fill, 12px);
-                gap: 1px;
+                requestAnimationFrame(render);
+
+                for (let r = ripples.length - 1; r >= 0; r--)
+                {
+                    ripples[r].t += speed;
+                    if (ripples[r].t > maxR) 
+                    {
+                        ripples.splice(r, 1);
+                        continue;
+                    }
+                }
+
+                for (let i = 0; i < cells.length; i++) 
+                {
+                    const c = i % columns, row = Math.floor(i / columns);
+                    const d = Math.hypot(c * 13 + 6 - mouse.x, row * 13 + 6 - mouse.y);
+                    let a = d < l ? 1 - d / l : 0;
+
+                    for (const rp of ripples)
+                    {
+                        const d = Math.hypot(c * 13 + 6 - rp.x, row * 13 + 6 - rp.y);
+                        const diff = Math.abs(d - rp.t);
+                        if (diff < band) 
+                        {
+                            const ra = (1 - rp.t / maxR) * (1 - diff / band);
+                            if (ra > a) a = ra;
+                        }
+                    }
+
+                    cells[i].style.background = a > 0 ? `rgba(168,85,247,${a})` : '';
+                }
             }
-        </style>
-    </head>
-    <body>
-        <h1 id='random-text'></h1>
-        <script>
-            const texts = 
-            [
-                "Everett's site",
-                "Ellie's site",
-            ];
-            const randomIndex = Math.floor(Math.random() * 2);
-            document.getElementById('random-text').textContent = texts[randomIndex];
+            render();
         </script>
-        
-        <h2>
-            About me:
-        </h2>
-        <p>
-            &emsp;Hello! my name is Everett, I'm 15, and I'm a sophomore at Cedar Falls High School.<br>
-            &emsp;There's a lot to unpack into so let's get started<br><br><br>
-        </p>
-        <h3>
-            Quick Reference:
-        </h3>
-        <p>
-            &emsp;Names: Everett/ Ellie
-            <img src="Resources/fav.png" style="width:350px;height:auto;float:right;margin:4px 0 4px 12px;" draggable="false"></img><br>
-            &emsp;Pronouns: (Any/ All)<br>
-            &emsp;DoB: 04/27/2011 (15 y.o.)(Sign: Taurus)<br>
-            &emsp;Identity:
-            <ul>
-                &emsp;<li>MLM (Gay)</li>
-                &emsp;<li>Genderfluid</li>
-                &emsp;<li>Femboy</li>            
-            </ul>
-            &emsp;Favourite Color(s): Black and Purple<br>
-            &emsp;Favourite food: Schnitzel :p<br><br><br>
-        </p>
-        <h3 align="center">
-             „The Detes:“
-        </h3>
-        <p align="left">
-            &emsp;&emsp;&emsp;Hello!
-        </p>
-        <p>
-            Intro:<br>
-            &emsp;&emsp;My names are Everet & Ellie, if that's too complicated, I normally go by Everett.<br>
-            &emsp;&emsp;I use any and all pronouns, most commonly determined by my current appearance, again if that's too complicated, I can agree with my CIS gender of He/Him<br>
-            <br><br>
-            Where I'm from:<br>
-            &emsp;&emsp;I'm of primarily German heritige, and I originate from Iowa! I have moved 5 times, and been in 6 houses in my life but only been to 4 places!<br>
-            &emsp;&emsp;For context:<br>
-            &emsp;&emsp;&emsp;&emsp;I was born in Iowa, moved to South Dakota, moved back to the same place in Iowa, then moved to Kansas, before moving back to the same place in Iowa, and then finally moving to another city in Iowa, which is where I am now, attending the Cedar Falls public High School as a sophomore.<br>
-            <br><br>
-            My Life:<br>
-            &emsp;&emsp;As I mentioned before, I'm currently a 15 year old sophomore at Cedar Falls High School, and while I'm very happy with my education, I also live amongst my peers as a queer fellow, which in most scenarios is not the most welcomed of fellows.<br>
-            &emsp;&emsp;While I'm sad that people such as myself aren't welcomed into communities as easily as most others, I'm not going to just sit in a corner and cry, I have more to say on this topic so I have it down below.<br>
-            &emsp;&emsp;With my family being semi-nomadic in a way, I find it somewhat difficult to make and keep friends, so maybe <a href="mailto:littlebrittle101@gmail.com">shoot me an email!</a> (But only if you're cool /j)<br>
-            <br><br>
-            My Goals:<br>
-            &emsp;&emsp;I've made it one of my many goals to justify my time on this earth by helping those in need, and more specifically helping adapt our community so that all are equally valued as they should be; for being themselves, not someone others want them to be.<br>
-            As I previously listed, I am not the average Joe (No offense to all the Joes out there), I aim to be myself in whatever ways I feel best describe me, so for that I get quite a fair share of hate from communities, whether directly or not.<br> 
-            In conclusion, I believe everyone deserves their place in this world, <a href="https://youtu.be/sqK-jh4TDXo?si=UnVr9KJSkGQGzJIv&t=32">#love-everyone</a><br>
-            &emsp;&emsp;Another large goal I've set for myself is to attend the Massachusetts Institute of Technology, It's been my dream goal, and I will have <a href="https://github.com/Len-01000101/Len-01000101/blob/main/BACKSTORY.txt">a document further explaining this goal linked.</a><br><br>
-        </p>
-        <p align="center">
-            <br>If you want to see anything else I do, I have plentiful amounts of other sites you can find in my socials below, in associated links, or maybe just by looking up my username!<br>
-            If you have advice for this site, please give, I need ideas.
-        </p>
-        <h3>
-            Socials:
-        </h3> 
-        <p align="left">
-            If anything I said above tickles your fancy, and maybe you wanna chat or just see some nerdy things of mine, I have the socials!
-        </p>
-        &emsp;&emsp;Github:&emsp;&emsp;&emsp;&emsp;<a href="https://github.com/Len-01000101">@Len-01000101</a><br>
-        &emsp;&emsp;Twitter (Not X): <a href="https://x.com/Len_01000101">@Len_01000101</a><br>
-        &emsp;&emsp;Instagram:&nbsp;&nbsp;&nbsp;&emsp;<a href="https://www.instagram.com/len_noteverett">@len_noteverett</a><br>
-        &emsp;&emsp;Blogger:&emsp;&emsp;&nbsp;<a href="https://www.blogger.com/profile/16178476366894314077">Len.01000101</a><br>
-        &emsp;&emsp;Steam:&nbsp;&nbsp;&nbsp;&emsp;&emsp;<a href="https://steamcommunity.com/profiles/76561199483102751/">Len.01000101</a><br>
-        &emsp;&emsp;Discord:&emsp;&emsp;&nbsp;<a href="https://discord.com/users/1087389991182815252">@degemer</a><br>
     </body>
-
-    <div class="pixel-bg">
-        <div class="glow"></div>
-        <div id="grid" style="display:grid;grid-template-columns:repeat(auto-fill, 12px);grid-template-rows:repeat(auto-fill, 12px);gap:1px;"></div>
-    </div>
-    <script> //thank you sincerely w3schools.com
-    	const grid = document.getElementById('grid');
-	    const columns = Math.floor((innerWidth + 1) / 13);
-	    const lines = Math.floor((innerHeight + 1) / 13);
-	    const cells = [];
-
-	    for (let i = 0; i < columns * lines; i++) 
-	    {
-		    const l = document.createElement('div');
-	    	l.className = 'cell';
-		    grid.appendChild(l);
-    		cells.push(l);
-	    }
-
-    	const mouse = { x: -9999, y: -9999 };
-	    const ripples = [];
-	    const maxR = 150, speed = 2, band = 30;
-	    const l = 100;
-
-	    addEventListener('mousemove', e => 
-	    {
-		    mouse.x = e.clientX;
-		    mouse.y = e.clientY;
-		    document.documentElement.style.setProperty('--mx', e.clientX + 'px');
-		    document.documentElement.style.setProperty('--my', e.clientY + 'px');
-	    });
-
-	    addEventListener('touchstart', e => 
-	    {
-		    mouse.x = mouse.y = -9999;
-		    const t = e.touches[0];
-		    ripples.push({ x: t.clientX, y: t.clientY, t: 0 });
-	    },
-	    {
-		    passive: true
-	    });
-
-	    addEventListener('touchmove', e => 
-	    {
-		    mouse.x = mouse.y = -9999;
-		    const t = e.touches[0];
-		    ripples.push({ x: t.clientX, y: t.clientY, t: 0 });
-	    }, 
-	    {
-		    passive: true
-	    });
-
-	    function render() 
-	    {
-		    requestAnimationFrame(render);
-
-		    for (let r = ripples.length - 1; r >= 0; r--)
-		    {
-			    ripples[r].t += speed;
-			    if (ripples[r].t > maxR) 
-			    {
-				    ripples.splice(r, 1);
-				    continue;
-			    }
-		    }
-
-		    for (let i = 0; i < cells.length; i++) 
-		    {
-			    const c = i % columns, row = Math.floor(i / columns);
-			    const d = Math.hypot(c * 13 + 6 - mouse.x, row * 13 + 6 - mouse.y);
-			    let a = d < l ? 1 - d / l : 0;
-
-			    for (const rp of ripples)
-			    {
-				    const d = Math.hypot(c * 13 + 6 - rp.x, row * 13 + 6 - rp.y);
-				    const diff = Math.abs(d - rp.t);
-				    if (diff < band) 
-				    {
-					    const ra = (1 - rp.t / maxR) * (1 - diff / band);
-					    if (ra > a) a = ra;
-				    }
-			    }
-
-			    cells[i].style.background = a > 0 ? `rgba(168,85,247,${a})` : '';
-		    }
-	    }
-	    render();     
-    </script>
-</html>
-</html>
+</html>   
