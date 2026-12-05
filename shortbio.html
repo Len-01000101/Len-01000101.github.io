@@ -1,4 +1,3 @@
-
 <html>
     <head>
         <title>
@@ -26,9 +25,17 @@
 
             body
             {
+                position: relative;
+                isolation: isolate;
                 margin-top: 80px;
                 background: #0a0a0a; min-height: 100vh; color: #fff; font-family: monospace;
                 font-size: 1.3em;
+            }
+
+            main
+            {
+                position: relative;
+                z-index: 2;
             }
 
             .pixel-bg 
@@ -36,7 +43,8 @@
                 position: fixed;
                 inset: 0;
                 pointer-events: none;
-                z-index: -1;
+                z-index: 1;
+                overflow: hidden;
             }
 
             .cell
@@ -133,6 +141,11 @@
         </style>
     </head>
     <body>
+        <div class="pixel-bg">
+            <div class="glow"></div>
+            <div id="grid"></div>
+        </div>
+
         <header>
             <a href="index.html" class="imgbutt">
                 <img src="Resources/logodark.png" height="60px" width="auto">
@@ -151,36 +164,34 @@
             </a> -->
         </header>
 
-        <h2>
-            About me:
-        </h2>
-        <p>
-            Hello! my name is Everett, I'm 15, and I'm a sophomore in High School.<br>
-            You probably know me from somewhere, but maybe not the real me;<br>
-            this website was made as a way for me to express myself to others without needing to engage in scary human conversation<br><br><br>
-        </p>
-        <h3>
-            Quick Reference:
-        </h3>
-        <p>
-            &emsp;Names: Everett/ Ellie
-            <img src="Resources/fav.png" style="width:350px;height:auto;float:right;margin:4px 0 4px 12px;" draggable="false">&emsp;</img><br>
-            &emsp;Pronouns: (Any/ All)<br>
-            &emsp;DoB: 04/27/2011 (15 y.o.)<br>
-            &emsp;Identity:
-            <ul>
-                &emsp;<li>MLM (Gay)</li>
-                &emsp;<li>Genderfluid</li>
-                &emsp;<li>Femboy</li>            
-            </ul>
-            &emsp;Favourite Color(s): Black and Purple<br>
-            &emsp;Favourite food: Schnitzel :p
-        </p>
+        <main>
+            <h2>
+                About me:
+            </h2>
+            <p>
+                Hello! my name is Everett, I'm 15, and I'm a sophomore in High School.<br>
+                You probably know me from somewhere, but maybe not the real me;<br>
+                this website was made as a way for me to express myself to others without needing to engage in scary human conversation<br><br><br>
+            </p>
+            <h3>
+                Quick Reference:
+            </h3>
+            <p>
+                &emsp;Names: Everett/ Ellie
+                <img src="Resources/fav.png" style="width:350px;height:auto;float:right;margin:4px 0 4px 12px;" draggable="false">&emsp;</img><br>
+                &emsp;Pronouns: (Any/ All)<br>
+                &emsp;DoB: 04/27/2011 (15 y.o.)<br>
+                &emsp;Identity:
+                <ul>
+                    &emsp;<li>MLM (Gay)</li>
+                    &emsp;<li>Genderfluid</li>
+                    &emsp;<li>Femboy</li>            
+                </ul>
+                &emsp;Favourite Color(s): Black and Purple<br>
+                &emsp;Favourite food: Schnitzel :p
+            </p>
+        </main>
 
-        <div class="pixel-bg">
-            <div class="glow"></div>
-            <div id="grid"></div>
-        </div>   
         <script> //thank you sincerely w3schools.com
             const grid = document.getElementById('grid');
             const columns = Math.floor((innerWidth + 1) / 13);
