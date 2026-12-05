@@ -186,9 +186,11 @@
         </div>   
 
         <script> //thank you sincerely w3schools.com
-            const grid = document.getElementById('grid');
+	            const grid = document.getElementById('grid');
             const columns = Math.floor((innerWidth + 1) / 13);
             const lines = Math.floor((innerHeight + 1) / 13);
+            grid.style.gridTemplateColumns = `repeat(${columns}, 12px)`;
+            grid.style.gridTemplateRows = `repeat(${lines}, 12px)`;
             const cells = [];
 
             for (let i = 0; i < columns * lines; i++) 
@@ -201,7 +203,7 @@
 
             const mouse = { x: -9999, y: -9999 };
             const ripples = [];
-            const maxR = 150, speed = 2, band = 30;
+            const maxR = 150, speed = 3, band = 12;
             const l = 100;
 
             addEventListener('mousemove', e => 
