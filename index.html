@@ -1,3 +1,4 @@
+
 <html>
     <head>
         <title>
@@ -79,6 +80,56 @@
                 color: #000000;
                 text-decoration: none;
             }
+
+            .hero
+            {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 2em;
+                padding: 2em;
+            }
+
+            .ascii-art
+            {
+                font-family: monospace;
+                white-space: pre;
+                font-size: 1em;
+                margin: 0;
+            }
+
+            .video
+            {
+                width: 560px;
+                max-width: 100%;
+                border-radius: 12px;
+                overflow: hidden;
+                margin: 0 auto;
+                flex-shrink: 0;
+            }
+
+            .video iframe
+            {
+                display: block;
+                width: 100%;
+                aspect-ratio: 16 / 9;
+                height: auto;
+                border: 0;
+            }
+
+            @media (max-width: 900px)
+            {
+                .hero
+                {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                .video
+                {
+                    width: 100%;
+                }
+            }
         </style>
     </head>
     <body>
@@ -87,7 +138,9 @@
                 <img src="Resources/logodark.png" height="60px" width="auto">
             </a>
         </header>
+
         <h1 id='random-text'></h1>
+
         <script>
             const texts = 
             [
@@ -98,13 +151,9 @@
             document.getElementById('random-text').textContent = texts[randomIndex];
         </script>
         
-        <div style="font-family:monospace;white-space:pre;">____________
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span>  /\                    \</span>
-                <div style="border-radius:12px;overflow:hidden;max-width:560px;margin:2em auto;">
-                    <iframe align="right" width="560" height="315" src="https://www.youtube.com/embed/sqK-jh4TDXo?autoplay=1&loop=1&mute=1&controls=0&modestbranding=1&rel=0&playsinline=1&playlist=sqK-jh4TDXo" title="YouTube video player" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="display:block;border:0;"></iframe>
-                </div>   
-            </div>
+        <div class="hero">
+            <pre class="ascii-art">____________
+ /\              \
 /  \      ________\
 \   \     \      /
  \   \     \__/
@@ -115,7 +164,17 @@
       \   \               \\  \__\  \\___    \
        \   \_______________\\________\\_______\
         \  /               //       //       /
-         \/_______________//_______//_______/</div>   
+         \/_______________//_______//_______/</pre>
+
+            <div class="video">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/sqK-jh4TDXo?autoplay=1&loop=1&mute=1&controls=0&modestbranding=1&rel=0&playsinline=1&playlist=sqK-jh4TDXo" title="YouTube video player" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="pixel-bg">
+            <div class="glow"></div>
+            <div id="grid"></div>
+        </div>   
 
         <script> //thank you sincerely w3schools.com
             const grid = document.getElementById('grid');
@@ -201,4 +260,4 @@
             render();
         </script>
     </body>
-</html>   
+</html>
