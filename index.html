@@ -191,23 +191,23 @@
                 My Date <3
             </a> -->
         </header>
+		<main>
+        	<h1 id='random-text'></h1>
 
-        <h1 id='random-text'></h1>
+        	<script>
+            	const texts = 
+            	[
+                	"Everett's site",
+                	"Ellie's site",
+            	];
+            	const randomIndex = Math.floor(Math.random() * 2);
+            	document.getElementById('random-text').textContent = texts[randomIndex];
+        	</script>
 
-        <script>
-            const texts = 
-            [
-                "Everett's site",
-                "Ellie's site",
-            ];
-            const randomIndex = Math.floor(Math.random() * 2);
-            document.getElementById('random-text').textContent = texts[randomIndex];
-        </script>
-
-        <br>Hello! Welcome to my site, this is an aboutme site for me (your classmate/friend/etc: Everett/Ellie)<br>
+        	<br>Hello! Welcome to my site, this is an aboutme site for me (your classmate/friend/etc: Everett/Ellie)<br>
         
-        <div class="hero">
-            <pre class="ascii-art">  _______________
+        	<div class="hero">
+            	<pre class="ascii-art">  _______________
  /\              \
 /  \      ________\
 \   \     \      /
@@ -221,12 +221,12 @@
         \  /               //       //       /
          \/_______________//_______//_______/</pre>
 
-            <div class="video">
-                <iframe width="560" height="auto" style="pointer-events: none;" src="https://www.youtube.com/embed/sqK-jh4TDXo?cc_load_policy=0&autoplay=1&loop=1&mute=1&controls=0&modestbranding=1&rel=0&playsinline=1&playlist=sqK-jh4TDXo" title="Machine Love" frameborder="0" allow="autoplay; encrypted-media"></iframe>
-            </div>
-        </div>
-
-
+            	<div class="video">
+            	    <iframe width="560" height="auto" style="pointer-events: none;" src="https://www.youtube.com/embed/sqK-jh4TDXo?cc_load_policy=0&autoplay=1&loop=1&mute=1&controls=0&modestbranding=1&rel=0&playsinline=1&playlist=sqK-jh4TDXo" title="Machine Love" frameborder="0" allow="autoplay; encrypted-media"></iframe>
+        	    </div>
+        	</div>
+		</main>
+			
         <script> //thank you sincerely w3schools.com
 	            const grid = document.getElementById('grid');
             const columns = Math.floor((innerWidth + 1) / 13);
