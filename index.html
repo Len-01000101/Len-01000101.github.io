@@ -1,4 +1,3 @@
-
 <html>
     <head>
         <title>
@@ -101,6 +100,7 @@
                 white-space: pre;
                 font-size: 1em;
                 margin: 0;
+                order: 1;
             }
 
             .video
@@ -110,8 +110,9 @@
                 border-radius: 12px;
                 overflow: hidden;
                 flex-shrink: 0;
+                order: 2;
             }
-            
+
             .video iframe
             {
                 display: block;
@@ -129,8 +130,16 @@
                     align-items: flex-start;
                 }
 
+                .ascii-art
+                {
+                    order: 1;
+                    max-width: 100%;
+                    overflow-x: auto;
+                }
+
                 .video
                 {
+                    order: 2;
                     width: 100%;
                 }
             }
