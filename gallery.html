@@ -158,7 +158,6 @@
                 max-width: 500px;
                 width: 100%;
                 padding: 2em;
-                text-align: center;
                 background: #151515;
                 border: 2px solid #e4ae15;
                 border-radius: 12px;
@@ -169,12 +168,14 @@
             {
                 color: #e4ae15;
                 margin-bottom: 16px;
+                text-align: left;
             }
 
             .warning-box p
             {
                 margin-bottom: 24px;
                 line-height: 1.5;
+                text-align: center;
             }
 
             .warning-box button
@@ -194,6 +195,23 @@
                 background: #f5c842;
             }
 
+            .warning-box buttjoke
+            {
+                padding: 12px 24px;
+                background: #0a0a0a;
+                color: #0a0a0a;
+                border: 1px solid ##b3b3b3;
+                border-radius: 4px;
+                font-family: monospace;
+                font-size: 1em;
+                cursor: pointer;
+            }
+
+            .warning-box buttjoke:hover
+            {
+                background: #b3b3b3;
+            }
+            
             .page-blurred
             {
                 filter: blur(8px);
@@ -256,13 +274,15 @@
                     Continue only if you're comfortable viewing them.                    
                 </p>
 
-                <button onclick="acceptWarning()">
-                    That's okay!
-                </button>
-                <button onClick="hellNah()">
-                    Nope!
-                </button>
-            </div>
+                <div align="right">
+                    <button onclick="acceptWarning()">
+                        That's okay!
+                    </button>
+                    <button onClick="hellNah()">
+                        Nope!
+                    </button>
+                </div>
+            </div>    
         </div>
 
         <script>
