@@ -138,6 +138,68 @@
                     width: 100%;
                 }
             }
+            
+            .warning-overlay
+            {
+                position: fixed;
+                inset: 0;
+                z-index: 1000;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+                background: rgba(0, 0, 0, 0.75);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+            }
+
+            .warning-box
+            {
+                max-width: 500px;
+                width: 100%;
+                padding: 2em;
+                text-align: center;
+                background: #151515;
+                border: 2px solid #e4ae15;
+                border-radius: 12px;
+                box-shadow: 0 0 30px rgba(228, 174, 21, 0.2);
+            }
+
+            .warning-box h2
+            {
+                color: #e4ae15;
+                margin-bottom: 16px;
+            }
+
+            .warning-box p
+            {
+                margin-bottom: 24px;
+                line-height: 1.5;
+            }
+
+            .warning-box button
+            {
+                padding: 12px 24px;
+                background: #e4ae15;
+                color: #0a0a0a;
+                border: 1px solid #ffaf00;
+                border-radius: 4px;
+                font-family: monospace;
+                font-size: 1em;
+                cursor: pointer;
+            }
+
+            .warning-box button:hover
+            {
+                background: #f5c842;
+            }
+
+            .page-blurred
+            {
+                filter: blur(8px);
+                pointer-events: none;
+                user-select: none;
+            }
         </style>
     </head>
     <body>
@@ -146,36 +208,69 @@
             <div id="grid"></div>
         </div>
 
-        <header>
-            <a href="index.html" class="imgbutt">
-                <img src="Resources/logodark.png" height="60px" width="auto">
-            </a>
-            <p style="pointer-events: none">
-                &emsp;&emsp;&emsp;
-            </p>
-            <a href="shortbio.html" class="booty">
-                Bio (Short)
-            </a>
-            <p style="pointer-events: none">
-                &emsp;&emsp;&emsp;
-            </p>
-            <a href="gallery" class="booty">
-              Gallery
-            </a>
-            <!-- <a href="######.html" class="booty">
-                My Date <3
-            </a> -->
-        </header>
+        <div id="page-content" class="page-blurred">
+            <header>
+                <a href="index.html" class="imgbutt">
+                    <img src="Resources/logodark.png" height="60px" width="auto">
+                </a>
+                <p style="pointer-events: none">
+                    &emsp;&emsp;&emsp;
+                </p>
+                <a href="shortbio.html" class="booty">
+                    Bio (Short)
+                </a>
+                <p style="pointer-events: none">
+                    &emsp;&emsp;&emsp;
+                </p>
+                <a href="gallery" class="booty">
+                    Gallery
+                </a>
+                <!-- <a href="######.html" class="booty">
+                    My Date <3
+                </a> -->
+            </header>
 
-        <main>
-            <h2>
-                My postboard:
-            </h2>
+            <main>
+                <h2>
+                    My postboard:
+                </h2>
 
-            <img src="Resources/fav.png" width="400" height="auto">
+                <img src="Resources/fav.png" width="400" height="auto">
           
-        </main>
+            </main>
+            <div class="warning-box">
+                <h2>
+                    Sensitive Content
+                </h2>
 
+                <p>
+                    The photos you're about to see may be considered sensitive to some and others "cringe".
+                    <br><br>
+                    Continue only if you're comfortable viewing them.
+                </p>
+
+                <button onclick="acceptWarning()">
+                    That's okay!
+                </button>
+                <button onClick="hellNah()">
+                    Nope!
+                </button>
+            </div>
+        </div>
+
+        <script>
+            function acceptWarning()
+            {
+                document.getElementById('warning').remove();
+                document.getElementById('page-content').classList.remove('page-blurred');
+            }
+
+            function hellNah()
+            {
+                window.location.href = "index.html";
+            }
+        </script>
+            
         <script> //thank you sincerely w3schools.com
             const grid = document.getElementById('grid');
             const columns = Math.floor((innerWidth + 1) / 13);
