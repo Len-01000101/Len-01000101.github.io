@@ -1,13 +1,19 @@
+
+<!DOCTYPE html>
 <html>
     <head>
         <title>
             Elvrett - Bio[short]
         </title>
-        <link rel="icon" type="image/x-icon" href="Resources/logodark.png">
+        <link rel="icon" type="image/x-icon" href="https://len-01000101.github.io/Resources/logodark.png">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
         <style>
-            * 
+            *
             {
-                margin: 0; box-sizing: border-box;
+                margin: 0;
+                box-sizing: border-box;
             }
 
             header
@@ -28,7 +34,10 @@
                 position: relative;
                 isolation: isolate;
                 margin-top: 80px;
-                background: #0a0a0a; min-height: 100vh; color: #fff; font-family: monospace;
+                background: #0a0a0a;
+                min-height: 100vh;
+                color: #fff;
+                font-family: monospace;
                 font-size: 1.3em;
             }
 
@@ -38,39 +47,48 @@
                 z-index: 2;
             }
 
-            .pixel-bg 
+            .pixel-bg
             {
                 position: fixed;
                 inset: 0;
+                width: 100%;
+                height: 100%;
                 pointer-events: none;
                 z-index: 1;
                 overflow: hidden;
             }
 
+            #grid
+            {
+                position: absolute;
+                inset: 0;
+                display: grid;
+                grid-template-columns: repeat(var(--columns), 12px);
+                grid-auto-rows: 12px;
+                gap: 1px;
+                align-content: start;
+            }
+
             .cell
             {
-                height: 12px;
                 width: 12px;
-                background: rgba(255, 51, 153, 0);
+                height: 12px;
+                background: transparent;
             }
 
             .glow
             {
-                position: fixed;
+                position: absolute;
                 inset: 0;
                 pointer-events: none;
-                background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 51, 153, 0.4), transparent 70%);
+                background: radial-gradient(
+                    120px circle at var(--mx, 50%) var(--my, 50%),
+                    rgba(255, 51, 153, 0.4),
+                    transparent 70%
+                );
                 mix-blend-mode: screen;
             }
 
-            #grid
-            {
-                display: grid;
-                grid-template-columns: repeat(auto-fill, 12px);
-                grid-template-rows: repeat(auto-fill, 12px);
-                gap: 1px;
-            }
-            
             .booty
             {
                 display: inline-block;
@@ -92,47 +110,105 @@
 
             .hero
             {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                align-items: start;
                 gap: 2em;
                 padding: 2em;
+                width: 100%;
             }
 
             .ascii-art
             {
                 font-family: monospace;
-                white-space: pre;
-                font-size: 1em;
+								white-space: pre-wrap;
+								overflow-wrap: break-word;
+              	font-size: 1em;
                 margin: 0;
-                width: 300px;
+                width: 100%;
+                min-width: 0;
+                overflow-x: auto;
+            }
+
+            .media-box
+            {
+                display: grid;
+                grid-template-columns: auto auto;
+                grid-template-rows: auto;
+                align-items: start;
+                justify-content: start;
+                gap: 0;
+                width: max-content;
+                flex-shrink: 0;
             }
 
             .video
             {
-                width: 450px;
-                max-width: 100%;
+                grid-column: 2;
+                grid-row: 1;
+                width: 350px;
                 height: auto;
-                border-radius: 12px;
+                margin: 0;
+            }
+
+            .video img
+            {
+                display: block;
+                width: 350px;
+                height: auto;
                 object-fit: contain;
-                flex-shrink: 0;
+            }
+
+            #flag
+            {
+                grid-column: 1;
+                grid-row: 1;
+                align-self: start;
+                margin: 0;
+                font-family: monospace;
+                white-space: pre;
+                line-height: 1;
             }
 
             @media (max-width: 900px)
             {
                 .hero
                 {
-                    flex-direction: column;
-                    align-items: flex-start;
+                    grid-template-columns: 1fr;
+                }
+
+                .media-box
+                {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    grid-template-rows: auto auto;
+                    justify-items: start;
+                    width: 100%;
+                }
+
+                #flag
+                {
+                    grid-column: 1;
+                    grid-row: 1;
                 }
 
                 .video
                 {
+                    grid-column: 1;
+                    grid-row: 2;
+                    margin-left: 2em;
+                    width: min(350px, 100%);
+                }
+
+                .video img
+                {
                     width: 100%;
+                    height: auto;
                 }
             }
         </style>
     </head>
+
     <body>
         <div class="pixel-bg">
             <div class="glow"></div>
@@ -141,140 +217,366 @@
 
         <header>
             <a href="/" class="imgbutt">
-                <img src="Resources/logodark.png" height="60px" width="auto">
+                <img src="https://len-01000101.github.io/Resources/logodark.png" height="60px" width="auto">
             </a>
+
             <p style="pointer-events: none">
                 &emsp;&emsp;&emsp;
             </p>
+
             <a href="shortbio.html" class="booty">
                 Bio (Short)
             </a>
+
             <p style="pointer-events: none">
                 &emsp;&emsp;&emsp;
             </p>
+
             <a href="gallery.html" class="booty">
                 Gallery
             </a>
-            <!-- <a href="######.html" class="booty">
-                My Date <3
-            </a> -->
         </header>
 
         <main>
             <h2>
                 About me:
             </h2>
+
             <p>
                 Hello! my name is Everett, I'm 15, and I'm a sophomore in High School.<br>
                 You probably know me from somewhere, but maybe not the real me;<br>
                 this website was made as a way for me to express myself to others without needing to engage in scary human conversation<br><br><br>
             </p>
+
             <h3>
                 Quick Reference:
             </h3>
+
             <div class="hero">
-                <pre class="ascii-art">
-                    Names: Everett/ Ellie
-                    Pronouns: (Any/ All)<br>
-                    DoB: 04/27/2011 (15 y.o.)<br>
-                    Identity:
-                    <ul>
-                        <li>Trans</li>
-                        <li>Genderfluid</li>
-                        <li>Biromantic</li>
-                        <li>Samsung 4-Door French DoorFlexZone™ External Water & Ice Dispenser 28 cu.ft. Stainless Steel RF28R7201SR/AA</li>
-                    </ul>
-                    <br><br>
-                    Favourite Color(s): Black and Purple<br>
-                    Favourite food: Schnitzel :p
+                <pre class="ascii-art" align="left">
+Names: Everett/ Ellie
+Pronouns: (Any/ All)
+DoB: 04/27/2011 (15 y.o.)
+Identity:
+ - Transfem
+ - Genderfluid
+ - Biromantic
+ - Samsung 4-Door French DoorFlexZone™ External Water & Ice Dispenser 28 cu.ft. Stainless Steel RF28R7201SR/AA
+Favourite Color(s): Black and Purple
+Favourite food: Schnitzel :p
                 </pre>
-                <div class="video">
-                    <img src="Resources/fav.png" style="width:350px;float:right;" frameborder="0" draggable="false">
+
+                <div class="media-box">
+                    <pre id="flag"></pre>
+                    <div class="video">
+                        <img src="https://len-01000101.github.io/Resources/fav.png" draggable="false">
+                    </div>
                 </div>
+            </div>
+
+            <script>
+                
+                const flag = [
+                    "꩜",
+                    "|####################",
+                    "|####################",
+                    "|####################",
+                    "|####################",
+                    "|####################",
+                    "|####################",
+                    "|####################",
+                    "|####################",
+                    "|####################",
+                    "|####################",
+                    "|",
+                    "|",
+                    "|",
+                    "|",
+                    "|",
+                    "|",
+                ];
+
+                const groupSize = 3;
+                const stationaryColumns = 3;
+                const amplitude = 1;
+                const speed = 0.01;
+                const phase = 1;
+
+                const element = document.getElementById("flag");
+
+                const flagColors = [
+                    "#D4AF37",
+                    "#5BCEFA",
+                    "#5BCEFA",
+                    "#F5A9B8",
+                    "#F5A9B8",
+                    "#FFFFFF",
+                    "#FFFFFF",
+                    "#F5A9B8",
+                    "#F5A9B8",
+                    "#5BCEFA",
+                    "#5BCEFA"
+                ];
+
+                const width = Math.max(...flag.map(line => line.length));
+                const height = flag.length;
+
+                function animate(time)
+                {
+                    const output = Array.from(
+                        { length: height + amplitude * 2 },
+                        () => Array(width).fill(null)
+                    );
+
+                    for (let y = 0; y < output.length; y++)
+                    {
+                        output[y][0] = {
+                            character: "|",
+                            color: "#808080"
+                        };
+                    }
+
+                    output[0][0] = {
+                        character: "꩜",
+                        color: "#D4AF37"
+                    };
+
+                    for (let y = 1; y < height; y++)
+                    {
+                        const line = flag[y];
+
+                        for (let x = 1; x <= stationaryColumns; x++)
+                        {
+                            const char = line[x] || " ";
+
+                            if (char !== " ")
+                            {
+                                output[y + amplitude][x] = {
+                                    character: char,
+                                    color: flagColors[y]
+                                };
+                            }
+                        }
+                    }
+
+                    for (let x = stationaryColumns + 1; x < width; x += groupSize)
+                    {
+                        const group = Math.floor(
+                            (x - stationaryColumns - 1) / groupSize
+                        );
+
+                        const offset = Math.round(
+                            amplitude * Math.sin(time * speed - group * phase)
+                        );
+
+                        for (let y = 1; y < height; y++)
+                        {
+                            const line = flag[y];
+
+                            for (let dx = 0; dx < groupSize; dx++)
+                            {
+                                const column = x + dx;
+
+                                if (column >= width)
+                                {
+                                    continue;
+                                }
+
+                                const char = line[column] || " ";
+                                const newY = y + amplitude + offset;
+
+                                if (
+                                    newY >= 0 &&
+                                    newY < output.length &&
+                                    char !== " "
+                                )
+                                {
+                                    output[newY][column] = {
+                                        character: char,
+                                        color: flagColors[y]
+                                    };
+                                }
+                            }
+                        }
+                    }
+
+                    element.innerHTML = output
+                        .map(row =>
+                            row.map(cell =>
+                            {
+                                if (cell === null)
+                                {
+                                    return " ";
+                                }
+
+                                return `<span style="color: ${cell.color}">${cell.character}</span>`;
+                            }).join("")
+                        )
+                        .join("<br>");
+
+                    requestAnimationFrame(animate);
+                }
+
+                requestAnimationFrame(animate);
+
+            </script>
         </main>
 
-        <script> //thank you sincerely w3schools.com
-            const grid = document.getElementById('grid');
-            const columns = Math.floor((innerWidth + 1) / 13);
-            const lines = Math.floor((innerHeight + 1) / 13);
+        <script>
+            const grid = document.getElementById("grid");
             const cells = [];
 
-            for (let i = 0; i < columns * lines; i++) 
+            const cellSize = 13;
+
+            let columns = 0;
+            let lines = 0;
+
+            function createGrid()
             {
-                const l = document.createElement('div');
-                l.className = 'cell';
-                grid.appendChild(l);
-                cells.push(l);
+                const newColumns = Math.ceil(innerWidth / cellSize);
+                const newLines = Math.ceil(innerHeight / cellSize);
+
+                if (newColumns === columns && newLines === lines)
+                {
+                    return;
+                }
+
+                columns = newColumns;
+                lines = newLines;
+
+                grid.style.setProperty("--columns", columns);
+                grid.innerHTML = "";
+                cells.length = 0;
+
+                const fragment = document.createDocumentFragment();
+
+                for (let i = 0; i < columns * lines; i++)
+                {
+                    const cell = document.createElement("div");
+
+                    cell.className = "cell";
+                    fragment.appendChild(cell);
+                    cells.push(cell);
+                }
+
+                grid.appendChild(fragment);
             }
 
-            const mouse = { x: -9999, y: -9999 };
-            const ripples = [];
-            const maxR = 150, speed = 2, band = 30;
-            const l = 100;
+            createGrid();
 
-            addEventListener('mousemove', e => 
+            addEventListener("resize", createGrid);
+
+            const mouse = {
+                x: -9999,
+                y: -9999
+            };
+
+            const ripples = [];
+
+            const maxR = 150;
+            const rippleSpeed = 2;
+            const band = 30;
+            const glowRadius = 100;
+
+            addEventListener("mousemove", e =>
             {
                 mouse.x = e.clientX;
                 mouse.y = e.clientY;
-                document.documentElement.style.setProperty('--mx', e.clientX + 'px');
-                document.documentElement.style.setProperty('--my', e.clientY + 'px');
+
+                document.documentElement.style.setProperty("--mx", e.clientX + "px");
+                document.documentElement.style.setProperty("--my", e.clientY + "px");
             });
 
-            addEventListener('touchstart', e => 
+            addEventListener("touchstart", e =>
             {
                 mouse.x = mouse.y = -9999;
+
                 const t = e.touches[0];
-                ripples.push({ x: t.clientX, y: t.clientY, t: 0 });
+
+                ripples.push({
+                    x: t.clientX,
+                    y: t.clientY,
+                    t: 0
+                });
             },
             {
                 passive: true
             });
 
-            addEventListener('touchmove', e => 
+            addEventListener("touchmove", e =>
             {
                 mouse.x = mouse.y = -9999;
+
                 const t = e.touches[0];
-                ripples.push({ x: t.clientX, y: t.clientY, t: 0 });
-            }, 
+
+                ripples.push({
+                    x: t.clientX,
+                    y: t.clientY,
+                    t: 0
+                });
+            },
             {
                 passive: true
             });
 
-            function render() 
+            function render()
             {
-                requestAnimationFrame(render);
-
                 for (let r = ripples.length - 1; r >= 0; r--)
                 {
-                    ripples[r].t += speed;
-                    if (ripples[r].t > maxR) 
+                    ripples[r].t += rippleSpeed;
+
+                    if (ripples[r].t > maxR)
                     {
                         ripples.splice(r, 1);
-                        continue;
                     }
                 }
 
-                for (let i = 0; i < cells.length; i++) 
+                for (let i = 0; i < cells.length; i++)
                 {
-                    const c = i % columns, row = Math.floor(i / columns);
-                    const d = Math.hypot(c * 13 + 6 - mouse.x, row * 13 + 6 - mouse.y);
-                    let a = d < l ? 1 - d / l : 0;
+                    const c = i % columns;
+                    const row = Math.floor(i / columns);
+
+                    const cellX = c * cellSize + 6;
+                    const cellY = row * cellSize + 6;
+
+                    const d = Math.hypot(
+                        cellX - mouse.x,
+                        cellY - mouse.y
+                    );
+
+                    let a = d < glowRadius
+                        ? 1 - d / glowRadius
+                        : 0;
 
                     for (const rp of ripples)
                     {
-                        const d = Math.hypot(c * 13 + 6 - rp.x, row * 13 + 6 - rp.y);
-                        const diff = Math.abs(d - rp.t);
-                        if (diff < band) 
+                        const distance = Math.hypot(
+                            cellX - rp.x,
+                            cellY - rp.y
+                        );
+
+                        const diff = Math.abs(distance - rp.t);
+
+                        if (diff < band)
                         {
                             const ra = (1 - rp.t / maxR) * (1 - diff / band);
-                            if (ra > a) a = ra;
+
+                            if (ra > a)
+                            {
+                                a = ra;
+                            }
                         }
                     }
 
-                    cells[i].style.background = a > 0 ? `rgba(255,51,153,${a})` : '';
+                    cells[i].style.background = a > 0
+                        ? `rgba(255,51,153,${a})`
+                        : "transparent";
                 }
+
+                requestAnimationFrame(render);
             }
-            render();
+
+            requestAnimationFrame(render);
         </script>
     </body>
 </html>
