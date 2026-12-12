@@ -236,23 +236,26 @@
 			</h1>
 
 			<script>
-      			const spans = document.querySelectorAll('#rtext > span');
-				setInterval
-				(
-					() => 
-      				{
-  						const colors = [...spans].map(adam => adam.style.color);
-  						spans.forEach
-						(
-							(adam, eve) => 
-          					{
-    							adam.style.color = colors[(eve - 1 + colors.length) % colors.length];
-  							}
-						);
-					}, 
-					500
-				);   
-        	</script>
+                const rainbowSpeed = 500;
+                const spans = document.querySelectorAll('#rtext > span');
+
+                setInterval
+                (
+                    () => 
+                    {
+                        const colors = [...spans].map(span => span.style.color);
+
+                        spans.forEach
+                        (
+                            (span, index) => 
+                            {
+                                span.style.color = colors[(index - 1 + colors.length) % colors.length];
+                            }
+                        );
+                    }, 
+                    rainbowSpeed
+                );
+            </script>
 			
         	<br>&emsp;Hello! Welcome to my site, this is an aboutme site for me (your classmate/friend/etc: Everett/Ellie)<br>
         
