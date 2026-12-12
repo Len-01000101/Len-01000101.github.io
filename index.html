@@ -231,10 +231,29 @@
             </a> -->
         </header>
 		<main>
-        	<h1>
+        	<h1 id="rtext">
 				<span style="color:red">E</span><span style="color:orange">v</span><span style="color:yellow">e</span><span style="color:green">r</span><span style="color:blue">e</span><span style="color:purple">t</span><span style="color:red">t</span><span style="color:orange">'</span><span style="color:yellow">s</span> <span style="color:green">s</span><span style="color:blue">i</style><span style="color:purple">t</span><span style="color:red">e</span>
 			</h1>
 
+			<script>
+      			const spans = document.querySelectorAll('#rtext > span');
+				setInterval
+				(
+					() => 
+      				{
+  						const colors = [...spans].map(adam => adam.style.color);
+  						spans.forEach
+						(
+							(adam, eve) => 
+          					{
+    							adam.style.color = colors[(eve - 1 + colors.length) % colors.length];
+  							}
+						);
+					}, 
+					500
+				);   
+        	</script>
+			
         	<br>&emsp;Hello! Welcome to my site, this is an aboutme site for me (your classmate/friend/etc: Everett/Ellie)<br>
         
         	<div class="hero">
