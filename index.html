@@ -408,72 +408,44 @@
             </button>
 
             <div class="menu-content">
-
                 <h2>Navigation</h2>
 
                 <div class="menu-grid">
-
                     <div class="menu-category">
-
                         <a href="/">Home</a>
-
                     </div>
 
                     <div class="menu-category">
-
-                        <a href="/bio">About Me</a>
-
-                        <div class="menu-subcategories">
-
+                        <a href="/shortbio">About Me</a>
+                        <!-- <div class="menu-subcategories">
                             <a href="/bio">Biography</a>
                             <a href="/bio#interests">Interests</a>
                             <a href="/bio#favourites">Favourites</a>
-
-                        </div>
-
+                        </div> -->
                     </div>
 
                     <div class="menu-category">
-
                         <a href="/gallery">Gallery</a>
-
-                        <div class="menu-subcategories">
-
-                            <a href="/gallery">Photos</a>
-                            <a href="/gallery#art">Artwork</a>
-
-                        </div>
-
                     </div>
 
-                    <div class="menu-category">
-
+                    <!-- <div class="menu-category">
                         <a href="/projects">Projects</a>
-
                         <div class="menu-subcategories">
-
                             <a href="/projects">Programming</a>
                             <a href="/projects#hardware">Hardware</a>
                             <a href="/projects#other">Other</a>
-
-                        </div>
-
-                    </div>
-
+                        </div> 
+                    </div> -->
                 </div>
-
             </div>
-
         </div>
 
         <main>
-
             <h1 id="rtext">
                 <span style="color:red">E</span><span style="color:orange">v</span><span style="color:yellow">e</span><span style="color:green">r</span><span style="color:blue">e</span><span style="color:purple">t</span><span style="color:red">t</span><span style="color:orange">'</span><span style="color:yellow">s</span> <span style="color:green">s</span><span style="color:blue">i</span><span style="color:purple">t</span><span style="color:red">e</span>
             </h1>
 
             <script>
-
                 const rainbowSpeed = 500;
                 const spans = document.querySelectorAll('#rtext > span');
 
@@ -537,11 +509,8 @@
             </h3>
 
             <div class="playlist">
-
                 <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="overflow:hidden;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/playlist/favorite-songs/pl.u-jEUdZo3vYZ?theme=dark"></iframe>
-
                 <iframe style="border:none;" src="https://open.spotify.com/embed/playlist/0RKy37GFVFurzf2arxcLp5?utm_source=generator&theme=0&si=c1ddaa4031ad40fb" height="450" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" loading="lazy"></iframe>
-
             </div>
 
         </main>
@@ -558,9 +527,7 @@
                 const isOpen = menu.classList.contains("show");
 
                 document.body.style.overflow = isOpen ? "hidden" : "auto";
-
                 button.setAttribute("aria-expanded", isOpen);
-
             }
 
             document.querySelectorAll(".fullscreen-menu a").forEach
@@ -687,8 +654,6 @@
             }
 
             render();
-
         </script>
-
     </body>
 </html>
