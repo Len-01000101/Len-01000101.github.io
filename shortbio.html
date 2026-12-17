@@ -416,11 +416,7 @@
             		    <a href="/shortbio">
 							About Me
 						</a>
-                    	<!-- <div class="menu-subcategories">
-                            <a href="/bio">Biography</a>
-               		        <a href="/bio#interests">Interests</a>
-               		        <a href="/bio#favourites">Favourites</a>
-               		    </div> -->
+                    	
                	   	</div>
 
 					<div class="menu-category">
@@ -429,18 +425,50 @@
 						</a>
 					</div>
 
-					<!-- <div class="menu-category">
-   	                	<a href="/projects">Projects</a>
-   	            	    <div class="menu-subcategories">
-   	          	          	<a href="/projects">Programming</a>
-   	                	    <a href="/projects#hardware">Hardware</a>
-   	            	        <a href="/projects#other">Other</a>
-   	        	        </div> 
-   	    	        </div> -->
+					
 				</div>
    	    	</div>
    	    </div>
 	
+
+        <script>
+            function toggleMenu()
+            {
+                const menu = document.getElementById("fullscreenMenu");
+                const button = document.querySelector(".menu-button");
+                const isOpen = menu.classList.toggle("show");
+
+                button.setAttribute("aria-expanded", isOpen);
+                document.body.style.overflow = isOpen ? "hidden" : "";
+            }
+
+            document.querySelectorAll("#fullscreenMenu a").forEach(link =>
+            {
+                link.addEventListener("click", () =>
+                {
+                    const menu = document.getElementById("fullscreenMenu");
+                    const button = document.querySelector(".menu-button");
+
+                    menu.classList.remove("show");
+                    button.setAttribute("aria-expanded", "false");
+                    document.body.style.overflow = "";
+                });
+            });
+
+            document.addEventListener("keydown", event =>
+            {
+                if (event.key === "Escape")
+                {
+                    const menu = document.getElementById("fullscreenMenu");
+                    const button = document.querySelector(".menu-button");
+
+                    menu.classList.remove("show");
+                    button.setAttribute("aria-expanded", "false");
+                    document.body.style.overflow = "";
+                }
+            });
+        </script>
+
         <main>
             <h2>
                 About me:
@@ -473,9 +501,7 @@ Favourite food: Schnitzel :p
 
                 <div class="media-box">
                     <pre id="flag"></pre>
-                    <!-- <div class="video">
-                        <img src="Resources/fav.png" draggable="false">
-                    </div> -->
+                    
                 </div>
             </div>
 
@@ -628,6 +654,7 @@ Favourite food: Schnitzel :p
         </main>
 
         <script>
+            // thank you sincerely w3schools.com
             const grid = document.getElementById("grid");
             const cells = [];
 
