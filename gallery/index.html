@@ -356,6 +356,71 @@
                 pointer-events: none;
                 user-select: none;
             }
+
+			.post-card 
+			{
+  				max-width: 400px;
+  				border: 1px solid #dbdbdb;
+                border-radius: 4px;
+  				overflow: hidden;
+			}
+
+			.post-img 
+			{
+  				width: 100%;
+  				display: block;
+  				object-fit: cover;
+			}
+
+			.post-actions 
+			{
+  				display: flex;
+  				align-items: center;
+  				gap: 8px;
+  				padding: 10px 12px;
+			}
+
+			.post-title 
+			{
+  				flex: 1;
+  				font-weight: 600;
+  				font-size: 0.9rem;
+  				white-space: nowrap;
+  				overflow: hidden;
+  				text-overflow: ellipsis;
+			}
+
+			.like-btn 
+			{
+	  			display: flex;
+	  			align-items: center;
+	  			gap: 4px;
+	  			background: none;
+	  			border: none;
+	  			cursor: pointer;
+	  			color: #262626;
+	  			padding: 4px;
+			}
+
+			.like-btn .heart 
+			{
+  				fill: #000;
+  				stroke: #ccc;
+  				transition: fill 0.15s, stroke 0.15s, transform 0.15s;
+			}
+
+			.like-btn.liked .heart 
+			{
+				fill: #ed4956;
+  				stroke: #ed4956;
+  				transform: scale(1.15);
+			}
+			
+			.count 
+			{
+  				font-size: 0.85rem;
+  				min-width: 1ch;
+			}   
         </style>
     </head>
     <body>
@@ -429,11 +494,55 @@
 
                 <br>
 
-                <div align="center">
-                    <img class="image" src="Resources/eh.png" width="auto" height="300">
-                </div>
+                <div class="post-card">
+  					<img src="your-image.jpg" alt="Post" class="post-img">
+  					<div class="post-actions">
+    					<span class="post-title">
+							My Post Title
+						</span>
+    					<button class="like-btn" data-id="1" aria-label="Like">
+    						<svg class="heart" viewBox="0 0 24 24" width="24" height="24"
+          						fill="none" stroke="currentColor" stroke-width="2">
+    							<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+ 							</svg>
+							<span class="count">
+								0
+							</span>
+    					</button>
+  					</div>
+				</div>   
                     
             </main>
+
+			<script>
+				class LikeButton 
+				{
+  					constructor(btn)
+					{
+    					this.btn = btn;
+    					this.countEl = btn.querySelector('.count');
+    					this.liked = false;
+    					btn.addEventListener('click', () => this.toggle());
+  					}
+
+  					async toggle()
+					{
+						const n = parseInt(this.countEl.textContent, 10);
+						
+    					this.liked = !this.liked;
+    					this.btn.classList.toggle('liked', this.liked);
+    					this.countEl.textContent = this.liked ? n + 1 : n - 1;
+
+    					await fetch(`/api/likes/${this.btn.dataset.id}`, 
+						{
+      						method: this.liked ? 'POST' : 'DELETE'
+    					});
+  					}
+				}
+
+				document.querySelectorAll('.like-btn').forEach(el => new LikeButton(el));   
+			</script>
+			
         </div>
             
         <div id="warning" class="warning-overlay">
@@ -443,7 +552,7 @@
                 </h2>
 
                 <p>
-                    While none of my content is NSFW, some of the following photos you're about to see may be considered sensitive to some and others "cringe" or "weeby"
+                    While all of my content is safe for work, some of the following photos you're about to see may be considered sensitive to some and others "cringe" or "weeby"
                     <br><br>
                     Continue only if you're comfortable viewing
                 </p>
